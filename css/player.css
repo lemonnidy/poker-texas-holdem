@@ -1,0 +1,190 @@
+/* === 玩家座位 === */
+.players-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.player-seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: auto;
+  transition: all 0.4s ease;
+}
+
+.player-seat.folded {
+  opacity: 0.3;
+  filter: grayscale(0.6);
+}
+
+/* 当前行动玩家发光 */
+.player-seat.active .player-avatar {
+  box-shadow:
+    0 0 0 4px var(--gold),
+    0 0 20px rgba(212,168,67,0.7),
+    0 0 40px rgba(212,168,67,0.3);
+  animation: avatar-pulse 1.2s ease-in-out infinite;
+}
+
+.player-seat.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,168,67,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glow-breathe 1.2s ease-in-out infinite;
+}
+
+/* === 头像 === */
+.player-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2a2a4e 0%, #1a1a3a 100%);
+  border: 3px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.player-seat.human .player-avatar {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #3d2e1a 0%, #2a1f10 100%);
+  width: 58px;
+  height: 58px;
+  font-size: 30px;
+  box-shadow:
+    0 0 15px rgba(212,168,67,0.3),
+    0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* === 玩家信息卡片 === */
+.player-info {
+  text-align: center;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 3px 10px;
+  min-width: 72px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.player-seat.human .player-info {
+  border-color: rgba(212,168,67,0.3);
+  background: rgba(0,0,0,0.8);
+}
+
+.player-name {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.player-seat.human .player-name {
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.ai-badge {
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  margin-left: 3px;
+}
+
+.player-chips {
+  font-size: 11px;
+  color: var(--gold-light);
+  font-weight: bold;
+}
+
+.player-bet {
+  font-size: 10px;
+  color: #fff;
+  background: rgba(212,168,67,0.25);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-top: 2px;
+}
+
+/* All-in 标识 */
+.all-in-badge {
+  font-size: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-weight: bold;
+  animation: allin-pulse 0.6s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(231,76,60,0.5);
+}
+
+.fold-badge {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* 手牌 */
+.hole-cards {
+  display: flex;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+/* === 动画 === */
+@keyframes avatar-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px var(--gold), 0 0 20px rgba(212,168,67,0.7), 0 0 40px rgba(212,168,67,0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(212,168,67,0.5), 0 0 35px rgba(212,168,67,0.9), 0 0 60px rgba(212,168,67,0.4);
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+@keyframes allin-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* === 移动端 === */
+@media (max-width: 600px) {
+  .player-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  .player-seat.human .player-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+  }
+  .player-info {
+    padding: 2px 6px;
+    min-width: 50px;
+    border-radius: 6px;
+  }
+  .player-name { font-size: 9px; }
+  .player-seat.human .player-name { font-size: 10px; }
+  .player-chips { font-size: 9px; }
+  .player-bet { font-size: 8px; }
+  .hole-cards { gap: 2px; }
+}

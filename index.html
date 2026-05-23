@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>德州扑克</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/lobby.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="casino-bg">
+  <div class="bg-pattern"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div class="game-container">
+
+  <!-- ====== 主菜单 ====== -->
+  <div id="menu-view">
+    <div class="menu-content">
+      <h1 class="menu-title">♠ 德州扑克 ♥</h1>
+      <p class="menu-subtitle">Texas Hold'em</p>
+      <button class="menu-btn primary" id="btn-single-player">🤖 单人 AI 对战</button>
+      <button class="menu-btn secondary" id="btn-online">🌐 联网真人对战</button>
+
+      <!-- 联网设置 -->
+      <div id="online-setup" class="online-setup hidden">
+        <input type="text" id="online-username" placeholder="输入你的昵称" maxlength="10" class="setup-input">
+        <input type="text" id="server-url" placeholder="服务器地址" value="" class="setup-input">
+        <button class="menu-btn primary" id="btn-connect-server">连接服务器</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 大厅（房间列表） ====== -->
+  <div id="lobby-view" class="hidden">
+    <header class="top-bar">
+      <button class="icon-btn" id="btn-back-menu">← 返回</button>
+      <div class="blind-info">房间列表</div>
+      <button class="icon-btn" id="btn-refresh-rooms">刷新</button>
+    </header>
+    <div class="lobby-content">
+      <div class="lobby-create">
+        <input type="text" id="room-name" placeholder="房间名称" maxlength="20" class="setup-input">
+        <button class="menu-btn primary" id="btn-create-room">创建房间</button>
+      </div>
+      <div class="lobby-join">
+        <input type="text" id="join-room-code" placeholder="输入房间码" maxlength="6" class="setup-input short">
+        <button class="menu-btn secondary" id="btn-join-room">加入房间</button>
+      </div>
+      <div class="room-list" id="room-list">
+        <div class="room-empty">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 房间等待 ====== -->
+  <div id="room-view" class="hidden">
+    <header class="top-bar">
+      <button class="icon-btn" id="btn-back-lobby">← 大厅</button>
+      <div class="blind-info">房间码: <span id="room-code-display" class="room-code-highlight">------</span></div>
+      <button class="icon-btn" id="btn-ready">✓ 准备</button>
+    </header>
+    <div class="room-content">
+      <div class="room-players" id="room-player-list"></div>
+      <div class="room-chat">
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="输入聊天消息..." maxlength="100">
+          <button id="btn-send-chat" class="icon-btn">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 游戏视图 ====== -->
+  <div id="game-view" class="hidden">
+    <header class="top-bar">
+      <button class="icon-btn" id="btn-shop">商店</button>
+      <div class="blind-info" id="blind-info"></div>
+      <div class="currency-display">
+        <span class="chip-display" id="chip-count">10000</span>
+        <button class="gem-display" id="btn-gems">💎 <span id="gem-count">0</span></button>
+      </div>
+    </header>
+
+    <div class="table-wrapper">
+      <div class="table-spotlight"></div>
+      <div class="poker-table theme-default" id="poker-table">
+        <div class="table-outer-ring"></div>
+        <div class="table-wood-rim"></div>
+        <div class="table-felt">
+          <div class="felt-texture"></div>
+          <div class="community-area">
+            <div class="community-cards" id="community-cards"></div>
+            <div class="pot-display" id="pot-display"></div>
+          </div>
+          <div class="phase-announce" id="phase-announce"></div>
+        </div>
+        <div class="players-container" id="players-container"></div>
+      </div>
+    </div>
+
+    <div class="controls-area" id="controls"></div>
+
+    <div class="notification" id="notification"></div>
+
+    <div class="ad-banner" id="ad-banner">
+      <div class="ad-placeholder">广告位</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 弹窗 -->
+<div class="overlay hidden" id="result-overlay">
+  <div class="overlay-content result-box">
+    <h2>本局结果</h2>
+    <div id="result-content"></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="shop-overlay">
+  <div class="overlay-content shop-box">
+    <div class="shop-header">
+      <h2>商城</h2>
+      <button class="close-btn" id="btn-close-shop">&times;</button>
+    </div>
+    <div class="shop-tabs">
+      <button class="shop-tab active" data-tab="cardBacks">牌背</button>
+      <button class="shop-tab" data-tab="tableThemes">牌桌</button>
+      <button class="shop-tab" data-tab="avatarFrames">头像框</button>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+    <div class="shop-footer">
+      💎 <span id="shop-gems">0</span>
+      <button class="action-btn btn-buy-gems" onclick="GameController.buyGemPack('small')">购买宝石</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="gemshop-overlay">
+  <div class="overlay-content gemshop-box">
+    <div class="shop-header">
+      <h2>购买宝石</h2>
+      <button class="close-btn" id="btn-close-gemshop">&times;</button>
+    </div>
+    <div class="gemshop-list" id="gemshop-list"></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ad-overlay">
+  <div class="overlay-content ad-box">
+    <h3>广告播放中...</h3>
+    <div class="ad-progress"><div class="ad-progress-fill"></div></div>
+    <p>剩余 <span class="ad-countdown">5</span> 秒</p>
+    <p class="ad-hint">看广告可获得 💎 50 宝石</p>
+  </div>
+</div>
+
+<script src="js/constants.js"></script>
+<script src="js/card.js"></script>
+<script src="js/hand-evaluator.js"></script>
+<script src="js/game-state.js"></script>
+<script src="js/dealer.js"></script>
+<script src="js/ai-player.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/ui-renderer.js"></script>
+<script src="js/app.js"></script>
+<script src="js/network.js"></script>
+<script src="js/online-game.js"></script>
+<script src="js/lobby-ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Lobby.init();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+/* === 全局样式与赌场氛围 === */
+:root {
+  --felt-green: #1a6b3c;
+  --felt-dark: #0d4a25;
+  --gold: #d4a843;
+  --gold-light: #f0d68a;
+  --gold-dark: #8b6914;
+  --text-light: #e8e0d0;
+  --text-dim: #9a9280;
+  --danger: #c0392b;
+  --success: #27ae60;
+  --bg-deep: #0a0a14;
+  --bg-casino: #111122;
+  --bg-panel: rgba(20, 18, 40, 0.95);
+  --chip-red: #e74c3c;
+  --chip-blue: #3498db;
+  --chip-green: #2ecc71;
+  --chip-black: #1a1a2e;
+  --glow-gold: 0 0 20px rgba(212,168,67,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-light);
+  overflow-x: hidden;
+  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* === 赌场背景 === */
+.casino-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, #1a1a3a 0%, #0e0e1e 50%, #060610 100%);
+}
+
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(45deg, #fff 0px, #fff 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, #fff 0px, #fff 1px, transparent 1px, transparent 20px);
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+}
+
+/* === 主容器 === */
+.game-container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* === 顶部栏 === */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(20,18,40,0.98) 0%, rgba(20,18,40,0.85) 100%);
+  border-bottom: 1px solid rgba(212,168,67,0.2);
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.blind-info {
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.currency-display {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chip-display {
+  font-size: 13px;
+  padding: 5px 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--gold-light);
+  font-weight: bold;
+}
+
+.chip-display::before {
+  content: '🪙 ';
+  font-size: 14px;
+}
+
+.gem-display {
+  font-size: 13px;
+  padding: 5px 12px;
+  background: rgba(212,168,67,0.1);
+  border: 1px solid rgba(212,168,67,0.25);
+  border-radius: 14px;
+  color: var(--gold-light);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.gem-display:hover {
+  background: rgba(212,168,67,0.2);
+  box-shadow: 0 0 12px rgba(212,168,67,0.2);
+}
+
+.icon-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-light);
+  padding: 7px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(212,168,67,0.3);
+  box-shadow: 0 0 12px rgba(212,168,67,0.1);
+}
+
+/* === 通知 === */
+.notification {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-30px);
+  background: linear-gradient(135deg, rgba(30,25,50,0.98), rgba(20,18,40,0.98));
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 12px 28px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 20px rgba(212,168,67,0.15);
+  letter-spacing: 0.5px;
+}
+
+.notification.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* === 广告位 === */
+.ad-banner {
+  flex-shrink: 0;
+  height: 54px;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-placeholder {
+  color: rgba(255,255,255,0.12);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* === 通用弹窗 === */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-content {
+  background: linear-gradient(135deg, #1e1c32, #181630);
+  border-radius: 18px;
+  padding: 24px;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 1px solid rgba(212,168,67,0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(212,168,67,0.05);
+}
+
+.result-box {
+  text-align: center;
+  min-width: 280px;
+}
+
+.result-box h2 {
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.winner-row {
+  padding: 10px 0;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.winner-row:last-child { border: none; }
+
+/* === 阶段提示 === */
+.phase-announce {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--gold-light);
+  text-shadow: 0 0 30px rgba(212,168,67,0.5), 0 2px 8px rgba(0,0,0,0.7);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  z-index: 10;
+  letter-spacing: 2px;
+}
+
+.phase-announce.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* === 响应式 === */
+@media (max-width: 600px) {
+  .top-bar { padding: 6px 10px; }
+  .blind-info { font-size: 12px; }
+  .chip-display, .gem-display { font-size: 11px; padding: 4px 10px; }
+  .icon-btn { font-size: 12px; padding: 5px 12px; }
+  .ad-banner { height: 44px; }
+  .overlay-content { padding: 16px; max-width: 95vw; border-radius: 14px; }
+  .phase-announce { font-size: 22px; }
+}

@@ -1,0 +1,160 @@
+/* === 动画与氛围特效 === */
+
+/* 发牌动画 */
+@keyframes deal-card {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotateY(90deg) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(3px) rotateY(-10deg) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes deal-card-small {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) rotateY(90deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateY(0) scale(1);
+  }
+}
+
+.community-card.dealt {
+  animation: deal-card 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.hole-cards .card {
+  animation: deal-card-small 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 筹码移动模拟 */
+@keyframes chip-fly {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* 玩家入座动画 */
+.player-seat {
+  animation: seat-fade-in 0.5s ease-out;
+}
+
+@keyframes seat-fade-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 获胜闪光 */
+@keyframes winner-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--gold), 0 0 20px rgba(212,168,67,0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(212,168,67,0.4), 0 0 50px rgba(212,168,67,0.8), 0 0 80px rgba(255,248,150,0.4);
+  }
+}
+
+.player-seat.winner .player-avatar {
+  animation: winner-glow 0.8s ease-in-out 3;
+}
+
+/* === 背景氛围效果 === */
+/* 悬浮光点 */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(30px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* 边缘呼吸光 */
+@keyframes edge-breath {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.table-outer-ring {
+  animation: edge-breath 4s ease-in-out infinite;
+}
+
+/* 顶部栏辉光 */
+@keyframes topbar-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.top-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.6), transparent);
+  animation: topbar-shine 3s linear infinite;
+}
+
+/* 加注确认按钮特效 */
+@keyframes confirm-shine {
+  0%, 100% { box-shadow: 0 3px 0 #6b5010, 0 0 8px rgba(212,168,67,0.2); }
+  50% { box-shadow: 0 3px 0 #6b5010, 0 0 20px rgba(212,168,67,0.5); }
+}
+
+.btn-confirm {
+  animation: confirm-shine 2s ease-in-out infinite;
+}
+
+/* 商店物品入场 */
+@keyframes shop-item-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shop-item {
+  animation: shop-item-in 0.3s ease-out backwards;
+}
+.shop-item:nth-child(1) { animation-delay: 0.05s; }
+.shop-item:nth-child(2) { animation-delay: 0.1s; }
+.shop-item:nth-child(3) { animation-delay: 0.15s; }
+.shop-item:nth-child(4) { animation-delay: 0.2s; }
+.shop-item:nth-child(5) { animation-delay: 0.25s; }
+.shop-item:nth-child(6) { animation-delay: 0.3s; }
+
+/* 弹窗入场 */
+@keyframes overlay-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.overlay:not(.hidden) .overlay-content {
+  animation: overlay-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 筹码计数跳动 */
+@keyframes count-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); color: var(--gold-light); }
+  100% { transform: scale(1); }
+}
+
+.chip-pop {
+  animation: count-pop 0.4s ease-out;
+}
